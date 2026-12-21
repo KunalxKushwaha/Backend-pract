@@ -8,28 +8,75 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
-   <div class="w-full h-full bg-zinc-900 p-10 text-white">
-    <a class="text-blue-300" href="/">back to home</a>
-    <h1 class="text-3xl tracking-tighter mt-5">All Users</h1> <br>
-    <hr>
-   <% users.forEach(function(user) {
-     <div class="flex gap-5 flex-wrap">
-        <div class="user w-72 p-4 mt-8 bg-zinc-800 rounded-lg">
-        <div class="w-full h-52 rounded-lg bg-zinc-500">
+    <div class="w-full h-full bg-zinc-900 p-10 text-white">
+        <a class="text-blue-300" href="/">Back to home</a>
+        <h1 class="text-3xl tracking-tighter mt-5">All Users</h1>
+        <br>
+        <hr>
+     
+<div class="flex gap-5 flex-wrap">
+
+    <% if (users.length <= 0) { %>
+
+        <div class="w-full text-center mt-20">
+            <h2 class="text-2xl font-semibold text-zinc-400">
+                No Users Found!
+            </h2>
+            <p class="text-zinc-500 mt-2">
+                Start by creating your first user.
+            </p>
+            <a href="/" class="inline-block mt-5 text-blue-400">
+                Create a User
+            </a>
         </div>
-         <h3 class="text-xl mt-3 tracking-tighter"><%= user.name %></h3>
-            <h5 class="text-zinc-500 text-sm"><%= user.email %></h5>
-            <div class="flex gap-3 mt-5">
-                <a class="text-zinc-200" href="">Edit User</a>
-                <a class="text-red-500" href="/delete/<%= user._id %>">Delete User</a>
+
+    <% } else { %>
+
+        <% users.forEach(function(user) { %>
+
+            <div class="user w-72 p-4 mt-8 bg-zinc-800 rounded-lg">
+
+                <div class="w-full h-52 rounded-lg bg-zinc-500 overflow-hidden">
+                    <% if (user.image) { %>
+                        <img
+                            class="w-full h-full object-cover hover:scale-110 transition-all duration-300"
+                            src="<%= user.image %>"
+                            alt="<%= user.name %>"
+                        >
+                    <% } %>
+                </div>
+
+                <h3 class="text-xl mt-3 tracking-tighter">
+                    <%= user.name %>
+                </h3>
+
+                <h5 class="text-zinc-500 text-sm">
+                    <%= user.email %>
+                </h5>
+
+                <div class="flex gap-3 mt-5">
+                    <a class="text-zinc-200" href="/edit/<%= user._id %>">
+                        Edit User
+                    </a>
+
+                    <a
+                        class="text-red-500 ml-auto"
+                        href="/delete/<%= user._id %>"
+                    >
+                        Delete User
+                    </a>
+                </div>
+
             </div>
-    </div>
-   }) %>
 
+        <% }); %>
+
+    <% } %>
+
+</div>
+
+        <br>
 
     </div>
-    <br>
-   
-   </div>
 </body>
 </html>
